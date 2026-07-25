@@ -1,0 +1,60 @@
+AfyaPlus Health - Operational Compliance Manual
+Document reference: AP-OPS-2026-02
+Governing regulation: Kenya Data Protection Act, 2019
+
+1. Data Privacy Rules
+
+All patient-identifying information, including phone numbers, email
+addresses, national ID numbers, and physical addresses, is classified
+as sensitive personal data under the Kenya Data Protection Act, 2019.
+Sensitive personal data must never be transmitted to a third-party AI
+model provider in identifiable form. Any AI-assisted workflow that
+processes patient text must apply the AfyaPlus data-masking middleware
+before the text leaves the local system boundary, and must re-inject
+the real values only into the response shown to the authenticated
+local user, never into any log shipped off-site.
+
+2. Data Retention
+
+Masked interaction transcripts are retained for 12 months for audit
+purposes. The unmasked PII vault produced during a session is held only
+in local process memory for the duration of that session and must not
+be persisted to disk or any external logging service.
+
+3. Security Audits
+
+The AfyaPlus security team runs a full compliance audit of all
+AI-assisted patient workflows on a quarterly basis, and administrators
+run a lightweight automated configuration audit on the first business
+day of every month. Any workflow found transmitting unmasked PII during
+an audit is suspended immediately pending remediation.
+
+4. Procurement and Financial Controls
+
+Equipment purchases above USD 500, including diagnostic or laboratory
+equipment, require director sign-off before a purchase order is issued.
+Staff travel claims tied to approved facility business are reimbursed
+within 30 days of claim approval. These financial control thresholds
+apply uniformly across all AfyaPlus regional hubs.
+
+5. Medical Allowance Limits
+
+Gold-tier members receive an outpatient medical allowance of KES 20,000
+per quarter at the Nairobi hub and KES 15,000 per quarter at all other
+regional hubs. This allowance is separate from, and does not reduce,
+annual inpatient or outpatient coverage limits described in the
+Insurance Policy Guidelines.
+
+6. Third-Party Model Usage
+
+Any large language model used in an AfyaPlus workflow must be configured
+with zero data retention where the provider offers it, and system
+prompts must instruct the model to decline requests to repeat, guess,
+or reconstruct any masked token's underlying value. Model outputs are
+subject to the same masking and de-masking pipeline as model inputs.
+
+7. Incident Reporting
+
+Any suspected exposure of unmasked patient data must be reported to the
+Data Protection Officer within 24 hours of discovery, per the
+notification obligations of the Kenya Data Protection Act, 2019.

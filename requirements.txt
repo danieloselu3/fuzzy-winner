@@ -1,0 +1,29 @@
+# Exact pins mirror a proven-working install (verify_setup.ipynb) so pip
+# resolves directly instead of backtracking across a wide range on every
+# interdependent package.
+langchain==1.3.11
+langchain-core==1.4.8
+langchain-classic==1.0.8
+langchain-openai==1.3.3
+langchain-community==0.4.2
+langchain-text-splitters==1.1.2
+
+# Document parsing, chunking, embedding, and local vector indexing
+llama-index==0.14.23
+llama-index-core==0.14.23
+llama-index-embeddings-openai==0.6.0
+llama-index-llms-openai==0.7.9
+llama-index-vector-stores-chroma
+chromadb==1.5.9
+
+# Model Context Protocol client/server
+mcp==1.28.1
+
+# Config and environment
+python-dotenv==1.2.2
+pydantic==2.13.4
+pydantic-settings==2.14.2
+
+# Testing
+pytest>=8.0
+pytest-asyncio>=0.24
