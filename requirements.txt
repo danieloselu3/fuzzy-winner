@@ -1,22 +1,28 @@
-# Pinned to match the course-verified environment (see verify_setup.ipynb)
+# Exact pins mirror a proven-working install (verify_setup.ipynb) so pip
+# resolves directly instead of backtracking across a wide range on every
+# interdependent package.
 langchain==1.3.11
+langchain-core==1.4.8
+langchain-classic==1.0.8
 langchain-openai==1.3.3
 langchain-community==0.4.2
+langchain-text-splitters==1.1.2
 
 # Document parsing, chunking, embedding, and local vector indexing
-llama-index>=0.12,<0.13
-llama-index-vector-stores-chroma>=0.4,<0.5
-llama-index-embeddings-openai>=0.3,<0.4
-llama-index-llms-openai>=0.3,<0.4
+llama-index==0.14.23
+llama-index-core==0.14.23
+llama-index-embeddings-openai==0.6.0
+llama-index-llms-openai==0.7.9
+llama-index-vector-stores-chroma
 chromadb==1.5.9
 
 # Model Context Protocol client/server
-mcp>=1.2
+mcp==1.28.1
 
 # Config and environment
-python-dotenv>=1.0
-pydantic>=2.7
-pydantic-settings>=2.4
+python-dotenv==1.2.2
+pydantic==2.13.4
+pydantic-settings==2.14.2
 
 # Testing
 pytest>=8.0
