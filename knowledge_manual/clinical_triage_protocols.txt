@@ -1,0 +1,57 @@
+AfyaPlus Health - Clinical Triage Protocols
+Document reference: AP-CLIN-2026-01
+Applies to: Front-desk triage assistants and clinical intake staff
+
+1. Purpose and Scope
+
+This protocol defines how an AfyaPlus intake assistant, human or
+automated, classifies an incoming patient inquiry by urgency. It is an
+administrative routing aid only. It does not replace clinical judgement
+by a licensed provider, and an automated assistant must never issue a
+diagnosis or prescribe medication.
+
+2. Urgency Categories
+
+EMERGENCY: Symptoms that require immediate emergency care, including
+chest pain, difficulty breathing, severe uncontrolled bleeding, sudden
+weakness or numbness on one side of the body, loss of consciousness, or
+seizures. An EMERGENCY classification must direct the patient to call
+emergency services or proceed to the nearest emergency department
+immediately; it must not be scheduled as a routine appointment.
+
+URGENT: Symptoms that should be seen within 24 hours, including
+persistent high fever, moderate dehydration, suspected fracture without
+visible deformity, or worsening infection signs.
+
+ROUTINE: Symptoms appropriate for a standard scheduled appointment,
+including mild headache, common cold symptoms, routine follow-up, or
+prescription refill requests without new symptoms.
+
+3. Pediatric Dosing Safety Rule
+
+Any medication dosing question involving a patient under 12 years old
+must be computed using weight-based dosing (mg per kg of body weight)
+and must be capped at the medication's published maximum single dose.
+Any dosing tool must reject or flag a request that would exceed the
+maximum dose rather than silently returning an unsafe number.
+
+4. Escalation to a Human Clinician
+
+An automated assistant must escalate to a human clinician whenever a
+patient reports EMERGENCY-category symptoms, whenever a dosing
+calculation would exceed a safety threshold, or whenever the patient
+explicitly asks to speak to a doctor or nurse. Escalation must happen
+before any further automated advice is given.
+
+5. Facility Capacity Monitoring
+
+Clinic operations staff monitor ward utilization as active beds divided
+by total beds, expressed as a percentage. A ward operating above 90%
+utilization for more than 48 hours must be flagged to the regional
+operations director for surge staffing review.
+
+6. Language and Tone
+
+Patient-facing responses must be written in clear, professional English.
+Where a Swahili closing is appropriate for warmth, it must follow, not
+replace, the substantive safety guidance given in English.

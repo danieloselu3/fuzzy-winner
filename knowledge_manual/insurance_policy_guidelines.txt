@@ -1,0 +1,62 @@
+AfyaPlus Health - Insurance Policy Guidelines
+Document reference: AP-INS-2026-03
+Effective region: Kenya (Nairobi, Mombasa, Kisumu, Nakuru hubs)
+
+1. Coverage Tiers
+
+AfyaPlus Health offers three member coverage tiers: Bronze, Silver, and
+Gold. Bronze members are covered for outpatient consultations and
+generic-brand prescription medication up to KES 50,000 per year. Silver
+members receive the Bronze benefits plus inpatient admission cover up to
+KES 500,000 per year and maternity cover after a six-month waiting
+period. Gold members receive unlimited outpatient cover, inpatient cover
+up to KES 2,000,000 per year, maternity cover after a three-month
+waiting period, and access to the AfyaPlus outpatient medical allowance
+of KES 20,000 per quarter for Nairobi hub members and KES 15,000 per
+quarter for all other regional hubs.
+
+2. Claims Submission and Reimbursement
+
+A member or a contracted facility must submit a claim within 60 days of
+the date of service. Claims submitted after this window are reviewed on
+a case-by-case basis by the Claims Exceptions Committee and are not
+guaranteed reimbursement. Approved claims are reimbursed within 14
+business days of approval. Staff travel claims related to facility
+business (as opposed to member medical claims) are reimbursed within 30
+days of an approved claim, per the Operational Compliance Manual.
+
+3. Pre-Authorization Requirements
+
+Inpatient admissions, elective surgery, and any single diagnostic
+procedure billed above KES 30,000 require pre-authorization from the
+AfyaPlus Utilization Management desk before the service is rendered.
+Emergency admissions are exempt from pre-authorization but must be
+notified to AfyaPlus within 48 hours of admission.
+
+4. Co-Payments and Exclusions
+
+Bronze and Silver members pay a 10% co-payment on inpatient admissions.
+Gold members have no co-payment on inpatient admissions. Cosmetic
+procedures, self-inflicted injuries, and treatment obtained outside
+Kenya without prior AfyaPlus authorization are excluded from all tiers.
+
+5. Dependents and Family Cover
+
+A principal member may add a spouse and up to four dependents under the
+age of 21 to their policy. Dependents share the principal member's
+annual coverage limits; they do not receive separate limits.
+
+6. Claim Status and Escalation
+
+Members may check claim status through the AfyaPlus member portal or by
+contacting the Claims Desk. A claim that remains in "Under Review"
+status for more than 21 business days should be escalated to a Claims
+Desk supervisor. Disputed claims may be appealed in writing within 30
+days of a denial notice.
+
+7. Financial Sign-Off Thresholds
+
+Any procurement or equipment purchase for a clinic, including diagnostic
+or laboratory equipment, above USD 500 requires director sign-off before
+the purchase order is issued. This threshold applies uniformly across
+all AfyaPlus regional hubs and is distinct from member claim limits.
