@@ -88,6 +88,37 @@ def test_demask_reinjects_original_values(pipeline: PrivacyMaskingPipeline) -> N
     assert "[MASKED_" not in final
 
 
+def test_mask_reuses_token_from_existing_vault_across_turns(
+    pipeline: PrivacyMaskingPipeline,
+) -> None:
+    """A value masked in an earlier turn must keep its token in a later
+    turn, and a later turn's demask must still resolve a token that was
+    only introduced in an earlier turn (e.g. echoed back from chat
+    history) - this is what makes multi-turn memory safe to de-mask.
+    """
+    turn1 = pipeline.mask("Call me on 0712345678.")
+    assert turn1.vault == {"[MASKED_PHONE_1]": "0712345678"}
+
+    # Turn 2's raw text has no PII of its own, but the model's own prior
+    # reply (now in chat history) might repeat the turn-1 token verbatim.
+    turn2 = pipeline.mask("What number did I give you?", existing_vault=turn1.vault)
+    assert turn2.vault == turn1.vault
+
+    simulated_agent_reply = "You gave us [MASKED_PHONE_1]."
+    final = pipeline.demask(simulated_agent_reply, turn2.vault)
+    assert final == "You gave us 0712345678."
+
+
+def test_mask_continues_numbering_for_new_value_in_later_turn(
+    pipeline: PrivacyMaskingPipeline,
+) -> None:
+    turn1 = pipeline.mask("Call 0712345678.")
+    turn2 = pipeline.mask("Also try 0798765432.", existing_vault=turn1.vault)
+
+    assert turn2.vault["[MASKED_PHONE_1]"] == "0712345678"
+    assert turn2.vault["[MASKED_PHONE_2]"] == "0798765432"
+
+
 def test_text_without_pii_is_left_untouched(pipeline: PrivacyMaskingPipeline) -> None:
     raw = "I have had a headache and mild fever since yesterday."
     result = pipeline.mask(raw)

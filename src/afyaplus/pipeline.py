@@ -66,9 +66,21 @@ class AfyaPlusPipeline:
         self._agent = agent if agent is not None else build_agent_with_memory(llm=llm, tools=tools)
         self._router = router if router is not None else build_router_chain(llm)
 
+        # Per-session accumulated masking vault. A masked token introduced
+        # in an early turn can resurface verbatim in the agent's own chat
+        # history on a later turn (e.g. "what phone number did I give
+        # you?"); demasking that later turn needs every token ever minted
+        # in the session, not just the ones newly found in that turn's raw
+        # text, so the vault is kept and merged across calls rather than
+        # rebuilt from scratch per call.
+        self._session_vaults: dict[str, dict[str, str]] = {}
+
     async def handle(self, raw_text: str, session_id: str) -> PipelineResult:
         """Processes one inbound message end to end for the given session."""
-        masking_result = self._masking.mask(raw_text)
+        existing_vault = self._session_vaults.get(session_id, {})
+        masking_result = self._masking.mask(raw_text, existing_vault=existing_vault)
+        new_pii_detected = len(masking_result.vault) > len(existing_vault)
+        self._session_vaults[session_id] = masking_result.vault
 
         route: RouteLabel = "GENERAL"
         try:
@@ -92,5 +104,5 @@ class AfyaPlusPipeline:
         return PipelineResult(
             final_text=final_text,
             route=route,
-            pii_detected=masking_result.pii_detected,
+            pii_detected=new_pii_detected,
         )

@@ -54,16 +54,28 @@ class PrivacyMaskingPipeline:
         self._phone_pattern = PHONE_PATTERN
         self._email_pattern = EMAIL_PATTERN
 
-    def mask(self, raw_text: str) -> MaskingResult:
+    def mask(
+        self, raw_text: str, existing_vault: dict[str, str] | None = None
+    ) -> MaskingResult:
         """Replace every phone number and email in ``raw_text`` with a token.
 
         Emails are masked before phone numbers so that any digit sequence
         living inside an email's local part or domain cannot be
         mis-captured by the phone pattern once the address is tokenized.
-        The same original value always maps to the same token within one
-        call, so repeated mentions stay consistent for the model.
+        The same original value always maps to the same token, so repeated
+        mentions stay consistent for the model.
+
+        Pass ``existing_vault`` (the vault accumulated so far in a
+        multi-turn session) so a value already masked in an earlier turn
+        keeps its original token instead of being renumbered, and so a
+        token the model repeats back from its own chat history (which it
+        never re-masks, since it only ever saw the token) remains
+        de-maskable later: the returned vault is the merge of
+        ``existing_vault`` with anything newly masked in this call, ready
+        to be used for :meth:`demask` regardless of which turn a token
+        first appeared in.
         """
-        vault: dict[str, str] = {}
+        vault: dict[str, str] = dict(existing_vault or {})
         masked_text = self._mask_pattern(raw_text, self._email_pattern, "EMAIL", vault)
         masked_text = self._mask_pattern(masked_text, self._phone_pattern, "PHONE", vault)
         return MaskingResult(masked_text=masked_text, vault=vault)
@@ -79,13 +91,22 @@ class PrivacyMaskingPipeline:
     def _mask_pattern(
         text: str, pattern: Pattern[str], label: str, vault: dict[str, str]
     ) -> str:
-        value_to_token: dict[str, str] = {}
+        # Seed from whatever this label already has in `vault` (carried over
+        # from earlier turns) so a repeated value reuses its existing token
+        # and new values continue the numbering rather than restarting at 1.
+        token_prefix = f"[MASKED_{label}_"
+        value_to_token: dict[str, str] = {
+            value: token for token, value in vault.items() if token.startswith(token_prefix)
+        }
+        next_index = len(value_to_token) + 1
 
         def _replace(match: Match[str]) -> str:
+            nonlocal next_index
             value = match.group(0)
             token = value_to_token.get(value)
             if token is None:
-                token = f"[MASKED_{label}_{len(value_to_token) + 1}]"
+                token = f"{token_prefix}{next_index}]"
+                next_index += 1
                 value_to_token[value] = token
                 vault[token] = value
             return token
